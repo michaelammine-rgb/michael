@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Student Marks Manager</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <header>
+        <h1>STUDENT MARKS MANAGER</h1>
+        <p>Manage student marks and academic perfomance</p>
+        </header>
+        <main>
+            <section class="form-section">
+                <h2>Add Student</h2>
+                <form id="studentForm">
+                    <label for="studentName">Student Name</label>
+                   <input type="text" id="studentName" placeholder="Enter student name">
+                    <label for="subject1">Subject 1 Marks</label>
+                    <input type="number" id="subject1" placeholder="Enter marks">
+                    <label for="subject2">Subject 2 Marks</label>
+                    <input type="number" id="subject2" placeholder="Enter marks">
+                    <label for="subject3">Subject 3 Marks</label>
+                    <input type="number" id="subject3" placeholder="Enter marks">
+                    <button type="submit" >Add Student</button>
+                </form> 
+            </section>
+            <section class="student-section">
+                <h2>Student Records</h2>
+                <div id="studentList"></div>
+            </section>
+        </main>
+        <footer>
+            <p>Student Marks Manager &copy; 2026</p>
+        </footer>
+        <script src="script.js"></script>
+    </body>
+</html>
