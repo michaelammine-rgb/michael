@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=devise-width",initial-scale=1.0>
+        <title>Student Marks Calculator</title>
+        <style>*{
+            box-sizing: border-box;
+        }body{
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            margin: 0;
+            padding: 30px;
+        }.container{
+            max-width: 450px;
+            margin: auto;
+            background: #ffff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0,0.1);
+        }h1{
+            text-align: center;
+            color: #1e3a8a;
+            font-size: 25px;
+        }label{
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #333;
+        }input{
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }input.focus{
+            outline: none;
+            border-color: #2563eb;
+        }button{
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 6px;
+            background: #2563eb;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+        }button:hover{
+            background: #1d4ed8;
+            
+        }.reset-btn{
+            background: #64748b;
+            margin-top: 10px;
+        }.reset-btn:hover{
+            background: #475569;
+        }.result{
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 8px;
+            border-left: 5px solid #2563eb;
+        }.result p{
+            font-size: 17px;
+            margin: 10px 0;
+        }.pass{
+            color: green;
+            font-weight: bold;
+        }.fail{
+            color: red;
+            font-weight: bold;
+        }
+            </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>Student Marks Calculator</h1>
+            <form id="marksForm">
+                <label for="studentName">Student Name</label>
+                <input type="text" id="studentName" required>
+                <label for="subject1">Subject 1 Marks</label>
+                <input type="number" id="subject1" min="0" max="100" placeholder="Enter student name" required>
+                <label for="subject2">Subject 2 Marks</label>
+                <input type="number" id="subject2" min="0" max="100" placeholder="Enter marks">
+                  <label for="subject3">Subject 3 Marks</label>
+                <input type="number" id="subject3" min="0" max="100" placeholder="Enter marks">
+                <button type="submit">Calculate Results</button>
+                <button type="reset" class="reset-btn">Clear</button>
+                
+            </form>
+            <div class="results" id="result">
+                <h2>Student Results</h2>
+                <P>Student: <span id="displayName"></span></P>
+                <p>Total Marks: <span id="total"></span>/300</p>
+                <p>Average: <span id="average"></span>%</p>
+                <p>Result:<span id="status"></span></p>
+            </div>
+        </div>
+        <script>const form=document.getElementById("marksForm");
+        form.addEventListener("submit",function(event){
+            event.preventDefault();
+            let name=document.getElementById("studentName").value;
+            let mark1=Number(document.getElementById("subject1").value);
+            let mark2=Number(document.getElementById("subject2").value);
+            let mark3=Number(document.getElementById("subject3").value);
+            if(mark1<0||Mark1>100 ||
+               mark2<0||Mark2>100 ||
+               mark3<0||Mark3>100 || 
+            ){
+                alert("Marks must be between p and 100.");
+                return;
+            }
+            let total=mark1+ mark2 +mark3;
+            let average=total/3;
+            letresult;
+            if(average>=50){
+                result="PASS";
+            }else{
+                result="FAIL";
+            }
+            document.getElementById("displayName").textContent=name;
+            document.getElementById("total").textContent=total;
+            document.getElementById("average").textContent=average.toFixed(2);
+            let status=document.getElementById("status");
+            status.textContent=result;
+            if(result==="PASS"){
+                status.className="pass";
+
+            }else{
+                status.className="fail";
+            }
+            document.getElementById("result").style.display="block";
+        });
+            form.addEventListener("reset",function(){
+                ducument.getElementById("result").style.display="none";
+            });
+        
+        </script>
+
+    </body>
+</html>
