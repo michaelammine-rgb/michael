@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="eng">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Club Event Registration</title>
+    <style>
+        *{
+        box-sizing: border-box;
+        }body{
+            font-family: Arial,sans-serif;
+            background-color: #f2f4f8;
+            margin: 0;
+            padding: 20px;
+        }.container{
+            max-width: 700px;
+            margin: auto;
+        }.event-card{
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }h1,h2{
+            color: #243b55;
+        }.event-details{
+            line-height: 1.8;
+            color: #555;
+        }form{
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }label{
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }input{
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }button{
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+        }.register-btn{
+            background-color: #243b55;
+            color: white;
+            width: 100%;
+        }.register-btn:hover{
+            background-color: #16283d;
+        }.registration-list{
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+        }.student{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }.student-info
+        {
+            overflow-wrap: anywhere;
+        }.delete-btn{
+            background-color: #b52a45;
+            color: white;
+        }.delete-btn:hover{
+            background-color: #b52a37;
+        }
+        #message{
+            margin-bottom: 15px;
+            font-weight: bold;
+        }@media(max-width: 15px){
+            .student{
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="event-card">
+            <h1>Tech Club Meetup</h1>
+            <p class="event-details">Join us for exciting technology meetup where students will learn about
+                web development,programming and technology innovation.
+            </p>
+            <p class="event details"><strong>Date:</strong>15/12/2026<br>
+            <strong>Time:</strong>2:00PM-5:00PM<br>
+            <strong>Venue</strong>Computer Lab<br>
+            <strong>Organizer:</strong>University Tech organisation club
+            </p>
+        </div>
+        <form id="registrationForm">
+            <h2>Register for the event</h2>
+            <div id="message"></div>
+            <label for="studentName">Student Name</label>
+            <input type="text" id="studentName" placeholder="Enter your full name" required minlength="2">
+            <label for="studentEmail">Email Address</label>
+            <input type="email" id="studentEmail" placeholder="Enter your email" required>
+            <button type="submit" class="register-btn">Regiter now</button>
+        </form>
+        <div class="registration-list">
+            <h2>Registered Students</h2>
+            <p id="emptyMessage">No registrations yet.</p>
+            <div id="studentList"></div>
+        </div>
+    </div>
+    <script>
+        const registrationForm=document.getElementById("registrationForm");
+        const studentName=document.getElementById("studentName");
+        const studentEmail=document.getElementById("studentEmail");
+        const message=document.getElementById("message");
+        const studentList=document.getElementById("studentList");
+        const emptyMessage=document.getElementById("emptyMessage");
+        let registration=[];
+        registrationForm.addEventListener("submit",function(){
+            event.preventDefault();
+            const name=studentName.value.trim();
+            const email=studentEmail.value.trim();
+            if(name==="" || email===""){
+                mesage.style.color-"red";
+                return;
+            }
+            const student={name:name,email:email};
+            registration.push(student);
+            displayRegistration();
+            message.textContent="Registration successful!";
+            message.style.color="green";
+            registrationForm.reset();
+        });
+        function displayRegistrations(){
+            studentList.innerHTML="";
+            emptyMessage.style.display=registration.length===0? "block":"none";
+            registration.forEach(function(student,index){
+                const studentDiv=document.createElement("div");
+                studentDiv.className="student";
+                const studentInfo=document.createElement("div");
+                studentInfo.className="studentInfo";
+                const nameElement=document.createElement("strong");
+                nameElement.textContent-student.name;
+                const emailElement=document.createElement("p");
+                emailElement.textContent=student.email;
+                studentInfo.appendChild(nameElement);
+                studentDiv.appendChild(emailElement);
+                
+                const deleteButton=document.createElement("buttom");
+                deleteButton.textContent="Delete";
+                deleteButton.className="delete-btn";
+                studentDiv.appendChild(studentInfo);
+                studentDiv.appendChild(deleteButton);
+                studentList.appendChild(studentDiv);
+            });
+        }
+            function deleteRegistration(index){
+                registration.splice(index,1);
+                displayRegistrations();
+                message.textContent="Registration deleted.";
+                message.style.color ="green";
+            }
+        
+    </script>
+</body>
+</html>
